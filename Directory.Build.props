@@ -1,0 +1,8 @@
+<Project>
+  <PropertyGroup>
+    <WorkFolder Condition="'$(IMAGEUPSCALER_TEMP)' != ''">$(IMAGEUPSCALER_TEMP)</WorkFolder>
+    <WorkFolder Condition="'$(WorkFolder)' == ''">$(MSBuildThisFileDirectory)../temp/ImageUpscaler</WorkFolder>
+    <BaseIntermediateOutputPath>$(WorkFolder)/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <MSBuildProjectExtensionsPath>$(BaseIntermediateOutputPath)</MSBuildProjectExtensionsPath>
+  </PropertyGroup>
+</Project>

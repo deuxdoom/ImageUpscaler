@@ -79,7 +79,7 @@
     "start.zoom": "Zoom in for a closer look", "start.zoomNote": "Zoom with the wheel and drag the comparison line. You can cancel at any time while it runs.",
     "start.tray": "Keeps working from the tray", "start.trayNote": "Minimizing sends it to the tray. Double-click to bring it back; the work keeps going.",
     "download.title": "Got an image you would<br>like to see bigger?", "download.lead": "Start upscaling with a single executable.",
-    "download.release": "Get it from GitHub Releases", "download.status": "Use the SHA-256 below to check that your download is the same file.",
+    "download.release": "Get it from GitHub Releases", "download.status": "The SHA-256 below applies to the build shown here. For a different version, check its release notes.",
     "download.before": "Before you run it",
     "download.ai": "AI modes", "download.aiNote": "They need a GPU and driver with Vulkan support. The app checks at start-up; on PCs without support it marks AI modes unavailable and selects Faithful.",
     "download.alpha": "Transparent images", "download.alphaNote": "PNG, WebP and AVIF keep transparency. Saving a transparent image as JPG is stopped with a notice.",

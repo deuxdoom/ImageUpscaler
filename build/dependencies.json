@@ -1,0 +1,28 @@
+{
+  "checkedOn": "2026-10-11",
+  "packages": [
+    { "name": "SkiaSharp", "version": "3.119.4", "commit": "f568ac94dd768ef9a2f593537cfde2dd0d348ef5", "source": "https://github.com/mono/SkiaSharp", "license": "licenses/SkiaSharp-MIT.txt", "notices": "licenses/Skia-Native-NOTICES.txt" },
+    { "name": "Magick.NET-Q8-x64", "version": "14.17.2", "commit": "aa58615154d7895c800fe756c695a55e4ee5d4ee", "source": "https://github.com/dlemstra/Magick.NET", "license": "licenses/Magick.NET-Apache2.txt", "notices": "licenses/Magick.NET-Delegate-NOTICE.txt" },
+    { "name": ".NET", "target": "net8.0-windows", "lock": "src/packages.lock.json", "note": "self-contained win-x64; runtime license/third-party notices included in payload" }
+  ],
+  "binaryFiles": [
+    { "path": "vendor/realesrgan/realesrgan-ncnn-vulkan.exe", "size": 6161408, "sha256": "07e49f7cbb4ede01ae4dd4c399d3a7e5846e3d2085c3128eff881e55cb7b1a0c", "source": "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/releases/download/v0.2.0/realesrgan-ncnn-vulkan-v0.2.0-windows.zip", "license": "licenses/Real-ESRGAN-ncnn-MIT.txt" },
+    { "path": "vendor/realesrgan/vcomp140.dll", "size": 182704, "sha256": "8f72ef2e483465444b2059fc6744d6cb22cd8d8a27f6fa56befd2a42dcd0f78b", "source": "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/releases/download/v0.2.0/realesrgan-ncnn-vulkan-v0.2.0-windows.zip", "note": "Microsoft Visual C++ OpenMP runtime included by official engine; not covered by MIT source license" },
+    { "path": "vendor/realesrgan/models/realesrgan-x4plus.bin", "size": 33424520, "sha256": "713ee713b0353afaa27976f0563a64a5043bd70b9bd8936c2e26e25ebcdbcddf", "source": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", "license": "licenses/Real-ESRGAN-BSD3.txt", "sameAs": "upscayl-standard-4x.bin" },
+    { "path": "vendor/realesrgan/models/realesrgan-x4plus.param", "size": 116029, "sha256": "35330ececcea33b6c397a72548e788d5d53becee4734c50b7fada36e89f10a86", "source": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", "license": "licenses/Real-ESRGAN-BSD3.txt", "sameAs": "upscayl-standard-4x.param" },
+    { "path": "vendor/realesrgan/models/realesrgan-x4plus-anime.bin", "size": 8943500, "sha256": "fe01c269cfd10cdef8e018ab66ebe750cf79c7af4d1f9c16c737e1295229bacc", "source": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", "license": "licenses/Real-ESRGAN-BSD3.txt", "sameAs": "digital-art-4x.bin" },
+    { "path": "vendor/realesrgan/models/realesrgan-x4plus-anime.param", "size": 30290, "sha256": "2b8fb6e0ae4d2d85704ca08c119a2f5ea40add4f2ecd512eb7f4cd44b6127ed4", "source": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-windows.zip", "license": "licenses/Real-ESRGAN-BSD3.txt", "sameAs": "digital-art-4x.param" }
+  ],
+  "engineSubmodules": [
+    { "name": "ncnn", "commit": "6125c9f47cd14b589de0521350668cf9d3d37e3c", "license": "licenses/ncnn-BSD3.txt" },
+    { "name": "libwebp", "commit": "8ea81561d2fdd382da60f57958741a7c23a18eb6", "license": "licenses/libwebp-BSD.txt", "patents": "licenses/libwebp-PATENTS.txt" },
+    { "name": "glslang", "commit": "4afd69177258d0636f78d2c4efb823ab6382a187", "license": "licenses/glslang-NOTICES.txt" },
+    { "name": "stb/dirent", "source": "https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/tree/v0.2.0/src", "licenses": ["licenses/stb-LICENSE.txt", "licenses/dirent-MIT.txt"] }
+  ],
+  "designAssets": [
+    { "name": "Pretendard Regular/SemiBold", "source": "https://github.com/orioncactus/pretendard", "license": "licenses/Pretendard-OFL.txt", "rendering": "SKFontHinting.None" },
+    { "name": "Fluent System Icons", "source": "https://github.com/microsoft/fluentui-system-icons", "license": "licenses/FluentUI-MIT.txt" },
+    { "name": "GitHub Octicon mark-github-24", "source": "https://github.com/primer/octicons", "licenseCommit": "97825f832c98f817867f770d084c08e3edc6f78c", "license": "licenses/Octicons-MIT.txt" },
+    { "name": "ImageUpscaler branding", "source": "assets/branding", "note": "Original vector artwork, pink/lavender/blue gradient" }
+  ]
+}

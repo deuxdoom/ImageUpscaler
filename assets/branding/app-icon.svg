@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128" role="img" aria-label="ImageUpscaler app icon">
+  <defs>
+    <linearGradient id="signature" x1="9" y1="13" x2="119" y2="113" gradientUnits="userSpaceOnUse"><stop stop-color="#EF91BC"/><stop offset=".5" stop-color="#BA9CEF"/><stop offset="1" stop-color="#77BAF2"/></linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#signature)"/>
+  <g fill="#FCFAFF">
+    <path d="M49 28h40q12 0 12 12v49q0 12-12 12H40q-12 0-12-12V66h10v23q0 2 2 2h49q2 0 2-2V40q0-2-2-2H49Z"/>
+    <rect x="28" y="28" width="14" height="14" rx="2"/>
+    <rect x="28" y="49" width="10" height="10" rx="1.5"/>
+    <circle cx="77" cy="53" r="6"/>
+    <path d="m38 83 17-19 16 16 8-9 12 13v9H38Z"/>
+  </g>
+</svg>

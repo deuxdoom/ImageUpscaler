@@ -1,0 +1,10 @@
+* text=auto
+*.cs text eol=lf
+*.ps1 text eol=lf
+*.mjs text eol=lf
+*.png binary
+*.ico binary
+*.otf binary
+*.woff2 binary
+*.webp binary
+/licenses/*.txt -text

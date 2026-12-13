@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="@@LANG@@">
+<head>
+<meta charset="utf-8">
+<title>ImageUpscaler social preview</title>
+<style>
+  @font-face { font-family: "Pretendard"; src: url("@@FONT_REGULAR@@"); font-weight: 400; }
+  @font-face { font-family: "Pretendard"; src: url("@@FONT_SEMIBOLD@@"); font-weight: 600; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { position: relative; font-family: "Pretendard", sans-serif; color: #EFF1F6; background: #101217; -webkit-font-smoothing: antialiased; }
+  .glow { position: absolute; border-radius: 50%; filter: blur(96px); }
+  .pink { width: 520px; height: 520px; left: -170px; top: -210px; background: #EF91BC; opacity: .26; }
+  .violet { width: 560px; height: 520px; left: 470px; top: -300px; background: #C2A4F4; opacity: .20; }
+  .blue { width: 640px; height: 640px; right: -230px; bottom: -320px; background: #77BAF2; opacity: .28; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(#ffffff07 1px, transparent 1px), linear-gradient(90deg, #ffffff07 1px, transparent 1px); background-size: 40px 40px; -webkit-mask-image: radial-gradient(ellipse at 28% 45%, #000 25%, transparent 72%); }
+  /* GitHub repo card template: keep everything important inside the 80px safe border. */
+  .safe { position: absolute; left: 80px; top: 80px; width: 1120px; height: 480px; display: grid; grid-template-columns: 384px 1fr; gap: 40px; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 62px; height: 62px; }
+  .brand h1 { font-size: 42px; font-weight: 600; letter-spacing: -.02em; }
+  .tagline { margin-top: 24px; font-size: 29px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; background: linear-gradient(90deg, #EF91BC, #C2A4F4 50%, #77BAF2); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 8px; font-size: 17px; color: #A9AEBD; }
+  ul { list-style: none; margin-top: 30px; display: grid; gap: 13px; }
+  li { display: flex; align-items: center; gap: 12px; font-size: 17px; color: #DDE1EA; }
+  li svg { width: 24px; height: 24px; flex: none; }
+  .meta { margin-top: 30px; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #7E8496; }
+  .shot { justify-self: end; width: 696px; border-radius: 14px; overflow: hidden; border: 1px solid #353b48; box-shadow: 0 28px 70px #000000b0, 0 0 0 6px #ffffff07; }
+  .shot img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+  <div class="glow pink"></div><div class="glow violet"></div><div class="glow blue"></div><div class="grid"></div>
+  <main class="safe">
+    <section class="copy">
+      <div class="brand"><img src="@@ICON@@" alt=""><h1>ImageUpscaler</h1></div>
+      <p class="tagline">@@TAGLINE@@</p>
+      <p class="sub">@@SUB@@</p>
+      <ul>@@FEATURES@@</ul>
+      <p class="meta">@@META@@</p>
+    </section>
+    <div class="shot"><img src="@@SHOT@@" alt=""></div>
+  </main>
+</body>
+</html>

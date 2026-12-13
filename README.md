@@ -4,7 +4,7 @@
   <a href="https://github.com/deuxdoom/ImageUpscaler/releases/latest"><img src="https://img.shields.io/github/v/release/deuxdoom/ImageUpscaler?style=flat-square&amp;label=RELEASE&amp;logo=github&amp;logoColor=white&amp;labelColor=292637&amp;color=8962DA" alt="최신 릴리스 버전"></a>
   <a href="https://github.com/deuxdoom/ImageUpscaler/releases" title="모든 릴리스의 ImageUpscaler.exe 다운로드 합계"><img src="https://img.shields.io/github/downloads/deuxdoom/ImageUpscaler/ImageUpscaler.exe?displayAssetName=false&amp;style=flat-square&amp;label=DOWNLOADS&amp;logo=github&amp;logoColor=white&amp;labelColor=292637&amp;color=D65A9E" alt="모든 릴리스의 EXE 총 다운로드 수"></a>
   <img src="https://img.shields.io/badge/WINDOWS-10%20%2F%2011%20x64-397FC4?style=flat-square&amp;labelColor=292637" alt="Windows 10/11 64비트">
-  <img src="https://img.shields.io/badge/LICENSE-All%20Rights%20Reserved-D65A9E?style=flat-square&amp;labelColor=292637" alt="앱 저작권: All Rights Reserved">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-D65A9E?style=flat-square&amp;labelColor=292637" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/PORTABLE-Single%20EXE-8962DA?style=flat-square&amp;labelColor=292637" alt="단일 EXE 포터블">
   <img src="https://img.shields.io/badge/PROCESSING-Local-397FC4?style=flat-square&amp;labelColor=292637" alt="내 PC에서 이미지 처리">
 </p>
@@ -47,8 +47,8 @@
 
 Windows 10/11 64비트용 프레임리스 이미지 업스케일러입니다. 단일 EXE에 모델·코덱·런타임을 포함합니다.
 PNG · JPG · WebP · AVIF, 2× · 4× · 8×, 투명도 보존, 일괄 처리와 전후 비교를 지원합니다.
-최신 버전은 `1.0.0`(2026-10-11)입니다. 아래 다운로드 버튼으로 최신 GitHub 릴리스의 `ImageUpscaler.exe`를 바로 받을 수 있습니다.
-이 저장소는 배포 안내용이며 앱 소스는 공개하지 않습니다. 실행 파일은 [GitHub 릴리스](https://github.com/deuxdoom/ImageUpscaler/releases)로 배포합니다.
+**1.0.2부터** [앱 소스](src)와 [빌드·검증 도구](tools/README.md)를 [MIT 라이선스](LICENSE)로 공개합니다.
+다운로드 버튼은 [최신 정식 릴리스](https://github.com/deuxdoom/ImageUpscaler/releases/latest)의 `ImageUpscaler.exe`를 받습니다. 소스 버전과 배포 버전은 다를 수 있습니다.
 
 <a id="requirements"></a>
 
@@ -94,13 +94,22 @@ EXE는 어느 드라이브에 두어도 실행됩니다. 이미지를 추가하�
 기본 결과 폴더는 EXE 옆 `output`, 다른 폴더도 선택 가능합니다. 원본과 기존 결과를 덮어쓰지 않습니다.
 목록 카드의 `X`를 누르면 그 이미지만 목록에서 뺍니다. `Ctrl`+클릭·`Shift`+클릭·`Ctrl+A`로 여러 장을 선택한 뒤
 상단 휴지통이나 `Delete`를 누르면 선택한 이미지만 뺍니다. 디스크의 원본·결과 파일은 지우지 않습니다.
-**1.0.1 배포 예정:** 라이브러리 아래의 **전체 / 선택 / 미완료**로 처리 대상을 정합니다. 미완료는 대기·실패·취소 항목만 처리하므로 완료된 결과를 유지하며 이어서 작업할 수 있습니다.
-처리 대상에 투명 JPG나 크기 제한에 걸리는 이미지가 있으면 시작 전에 안내합니다. 해당 카드를 선택해 원인을 확인하고 저장 형식·배율·처리 방식을 바꾸세요.
+
+**전체 / 선택 / 미완료**로 처리 대상을 정합니다. 미완료는 대기·실패·취소 항목만 처리합니다. 재처리를 취소해도 아직 시작하지 않은 완료 카드에서 이전 결과를 열 수 있습니다.
+여러 장을 추가하는 중 **추가 중지** 또는 `Esc`를 누르면 현재 이미지까지 확인하고 멈춥니다.
+처리 대상에 투명 JPG나 크기 제한에 걸리는 이미지가 있으면 **카드 보기**로 첫 문제를 찾아 저장 형식·배율·처리 방식을 바꾸세요.
 처리 개수와 경과 시간이 표시되며, 한 장 이상 완료되면 실제 처리 시간을 바탕으로 예상 남은 시간을 표시합니다. 이미지마다 소요 시간이 달라 추정치는 바뀔 수 있습니다.
 **결과 파일 찾기**는 선택한 이미지의 실제 저장 파일을 탐색기에서 보여 줍니다. **비교 초기화**는 비교선·확대·이동을 함께 되돌립니다.
 
-슬라이더로 전후 비교, 휠로 확대합니다. `Ctrl+O` 추가, `Tab` 버튼 이동, `←/→` 비교선,
-`Esc` 취소, `F11` 최대화를 지원합니다. 버튼은 마우스로 누르는 동안만 강조되며, `Tab`으로 이동하면 키보드 포커스를 표시합니다.
+| 키와 마우스 | 동작 |
+| --- | --- |
+| `Ctrl+O`, `Esc` | 파일 추가, 추가 또는 처리 중지 |
+| `↑/↓`, `Shift+↑/↓` | 앞뒤 카드 이동, 범위 선택 |
+| `Home/End`, `Page Up/Down` | 처음·끝으로 이동, 한 화면씩 이동 |
+| `←/→`, 비교선 드래그 | 원본과 결과의 비교 위치 변경 |
+| 휠, 확대 후 드래그 | 포인터를 중심으로 확대·축소, 이미지 이동 |
+| `Tab`, `Shift+Tab`, `Enter`, `F11` | 버튼 이동, 역방향 이동, 실행, 창 최대화·복원 |
+
 최소화(`_`)하면 트레이로 내려가며 알림을 표시하고, 트레이 아이콘을 더블 클릭하면 복원합니다.
 처음 실행하면 화면 가운데에서 열리고, 이후에는 마지막으로 닫은 위치·크기·최대화 상태로 열립니다.
 연결이 끊긴 모니터에 있던 위치라면 다시 가운데에서 엽니다.
@@ -188,7 +197,8 @@ Get-FileHash .\ImageUpscaler.exe -Algorithm SHA256
 
 ## 🖼 이미지 처리 범위
 
-EXIF 방향 및 ICC→sRGB, PNG/WebP 무손실, AVIF 고품질 4:4:4, **8bit sRGB 출력**입니다.
+PNG, JPG/JPEG, WebP, AVIF, BMP, TIF/TIFF 정지 이미지를 읽습니다. EXIF 방향과 ICC 프로필을 적용해 **8bit sRGB**로 출력합니다.
+PNG·WebP는 무손실로 저장하고 AVIF는 고품질 4:4:4 설정을 사용합니다. WebP는 한 변이 16,383px를 넘으면 PNG로 바꾸거나 배율을 낮추세요.
 HDR/16bit 정밀도 보존과 애니메이션/다중 페이지는 지원하지 않습니다. 투명 입력의 JPG 저장은 거부합니다.
 alpha는 AI로 생성하지 않고 별도로 확대합니다. 48M 출력/내부 처리 픽셀 제한, 스테이징 검증,
 큰 RGB 손상 감지, 취소 시 자식 프로세스/임시 파일 정리를 적용했습니다.
@@ -202,6 +212,16 @@ AI는 디테일을 추정하며, 손상 검사가 모든 지각적 품질 문제
 
 [알고리즘 안내](docs/algorithms.md) · [포터블/업데이트](docs/portable-updates.md) · [라이선스](docs/licenses.md) · [라이선스 전문](licenses)
 
+### 소스에서 빌드하기
+
+Windows x64에서 .NET 8 SDK와 PowerShell 7을 설치한 뒤 저장소 루트에서 실행합니다.
+
+```powershell
+pwsh -NoProfile -File .\tools\Build.ps1
+```
+
+첫 실행 시 NuGet 패키지와 공식 AI 엔진·모델을 내려받습니다. 엔진과 모델의 크기·SHA-256을 [의존성 목록](build/dependencies.json)과 대조한 뒤 `dist/ImageUpscaler.exe`를 만듭니다. [검증 절차와 개발 환경](tools/README.md)을 참고하세요.
+
 <a id="support"></a>
 
 ## 🤝 문의 및 지원
@@ -213,14 +233,7 @@ AI는 디테일을 추정하며, 손상 검사가 모든 지각적 품질 문제
 
 ## 📜 라이선스 및 저작권
 
-**Copyright © 2026 deuxdoom. All rights reserved.**
-
-| 항목 | 내용 |
-| --- | --- |
-| 배포 형태 | 프리웨어 (무료 배포) |
-| 소스 코드 | 비공개 |
-
-앱 자체의 저작권은 개발자에게 있으며, 오픈소스 라이선스를 제공하지 않습니다.
+Copyright © 2026 deuxdoom. 1.0.2부터 자체 코드와 도구에는 [MIT 라이선스](LICENSE)를 적용합니다.
 
 ### 제3자 구성 요소
 

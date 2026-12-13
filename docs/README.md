@@ -9,4 +9,4 @@
 | [site/README.md](site/README.md) | 소개 페이지 원본·내장 자산·생성 방법 |
 
 `docs`에는 소개 페이지 관련 파일과 필요한 안내·출처 문서를 둔다. 라이선스 전문은 [licenses](../licenses)에 있다.
-일반 사용 순서는 프로젝트 [README](../README.md)에 있다. 이 저장소는 배포 안내용이며 앱 소스·빌드·검증 도구는 공개하지 않는다.
+사용 순서는 [README](../README.md), 1.0.2부터 공개한 [앱 소스](../src)의 빌드와 검증 방법은 [개발 가이드](../tools/README.md)에 있다.

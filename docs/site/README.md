@@ -10,7 +10,7 @@
 - `media/photo-source.json`: 출처·크기·모델·실제 입력/출력 SHA-256.
 - `media/app-comparison.png`: README 사용 안내에 참조하는 실제 네이티브 앱 화면.
 - `media/social-preview.png`, `social-preview-ko.png`: GitHub 저장소 Settings → Social preview에 올리는 1280×640 카드(영어·한국어). `tools/Build-SocialPreview.mjs`가 UI 테스트의 실제 2배 화면 캡처로 만든다.
-- `media/app-icon.png`: README 제목 아이콘. 공개 저장소에 `assets`가 없으므로 `Build-Site.ps1`이 앱 아이콘을 복사한다.
+- `media/app-icon.png`: README 제목 아이콘. `Build-Site.ps1`이 앱 아이콘을 복사한다.
 - 웹 앱 체험은 HTML/CSS로 앱 레이아웃을 재구성하고 실제 사진 입력/출력을 중앙 비교 화면에 넣는다.
 - 아이콘은 `../../assets/branding/app-icon.svg` 및 `../../assets/icons`에서 가져온다.
 
@@ -25,7 +25,7 @@
 [Unsplash License](https://unsplash.com/license). 사이트 전후 비교에는 AI가 만든 실제 결과를 사용한다.
 폰트 저작권/OFL 전문은 `../../licenses/Pretendard-OFL.txt`와 생성된 페이지 하단에 포함한다.
 
-폰트를 다시 생성하려면 F: temp 환경에서 fonttools==4.66.1, brotli==1.2.0을 임시 target에 설치하고
+폰트를 다시 생성하려면 개발 환경에서 fonttools==4.66.1, brotli==1.2.0을 임시 target에 설치하고
 PYTHONPATH를 그 위치로 지정해 `python -B tools/Prepare-SiteFonts.py`를 실행한다.
 샘플은 개발 앱의 `--build-web-sample <원본 경로>` 도구가 실제 업스케일 파이프라인으로 생성한다.
-`tools/Test-Site.mjs`는 별도 F: 임시 Chrome 프로필로 리소스·반응형·드래그·키보드·모드 안내를 검사한다.
+`tools/Test-Site.mjs`는 별도 임시 Chrome 프로필로 리소스·반응형·드래그·키보드·모드 안내를 검사한다.

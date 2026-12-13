@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Version>1.0.2</Version>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>ImageUpscaler.App</AssemblyName>
+    <RootNamespace>ImageUpscaler</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <DebugType>none</DebugType>
+    <OutputPath>$(WorkFolder)/bin/</OutputPath>
+    <ApplicationManifest>Platform/app.manifest</ApplicationManifest>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="Magick.NET-Q8-x64" Version="14.17.2" />
+    <Content Include="../assets/**/*" Exclude="../assets/**/*.md"><Link>assets/%(RecursiveDir)%(Filename)%(Extension)</Link><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="../vendor/realesrgan/realesrgan-ncnn-vulkan.exe;../vendor/realesrgan/vcomp140.dll" Link="vendor/realesrgan/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../vendor/realesrgan/models/realesrgan-x4plus*.bin;../vendor/realesrgan/models/realesrgan-x4plus*.param" Link="vendor/realesrgan/models/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../licenses/*.txt" Link="licenses/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../LICENSE" Link="licenses/ImageUpscaler-MIT.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../tools/Testing/*.cs" Link="Testing/%(Filename)%(Extension)" />
+    <Compile Remove="Launcher/**/*.cs" />
+  </ItemGroup>
+</Project>
