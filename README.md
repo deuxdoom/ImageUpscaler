@@ -47,8 +47,9 @@
 
 Windows 10/11 64비트용 프레임리스 이미지 업스케일러입니다. 단일 EXE에 모델·코덱·런타임을 포함합니다.
 PNG · JPG · WebP · AVIF, 2× · 4× · 8×, 투명도 보존, 일괄 처리와 전후 비교를 지원합니다.
-**1.0.2부터** [앱 소스](src)와 [빌드·검증 도구](tools/README.md)를 [MIT 라이선스](LICENSE)로 공개합니다.
-다운로드 버튼은 [최신 정식 릴리스](https://github.com/deuxdoom/ImageUpscaler/releases/latest)의 `ImageUpscaler.exe`를 받습니다. 소스 버전과 배포 버전은 다를 수 있습니다.
+
+[**1.0.2**](https://github.com/deuxdoom/ImageUpscaler/releases/tag/1.0.2)에서는 한 번에 500장이 넘는 이미지도 추가할 수 있습니다. 반투명 이미지의 비교 화면을 바로잡았고, 재처리를 취소해도 아직 시작하지 않은 카드에서 이전 결과를 열 수 있습니다.
+이 버전부터 [앱 소스](src)와 [빌드·검증 도구](tools/README.md)를 [MIT 라이선스](LICENSE)로 공개합니다.
 
 <a id="requirements"></a>
 
@@ -86,11 +87,11 @@ AI는 실제 4× 추론 후 2×는 축소하고, 8×는 2× 결과에 4× 처리
 
 ## 🚀 다운로드 및 실행
 
-1. 원하는 폴더에 `ImageUpscaler.exe`를 두고 실행합니다.
+1. [Windows용 EXE](https://github.com/deuxdoom/ImageUpscaler/releases/latest/download/ImageUpscaler.exe)를 내려받아 파일을 저장할 수 있는 폴더에서 실행합니다.
 2. 이미지를 끌어놓고 배율·처리 방식·저장 형식을 고릅니다.
 3. 업스케일을 시작하고 비교선을 움직여 결과를 확인합니다.
 
-EXE는 어느 드라이브에 두어도 실행됩니다. 이미지를 추가하거나 끌어 놓고 배율·처리 방식·저장 형식을 선택합니다.
+실행에는 `ImageUpscaler.exe` 하나만 필요합니다. 릴리스의 `SHA256SUMS.txt`는 [다운로드 파일 검증](#받은-파일-확인)에 사용하고, `Source code` 압축 파일은 직접 빌드할 때 사용합니다.
 기본 결과 폴더는 EXE 옆 `output`, 다른 폴더도 선택 가능합니다. 원본과 기존 결과를 덮어쓰지 않습니다.
 목록 카드의 `X`를 누르면 그 이미지만 목록에서 뺍니다. `Ctrl`+클릭·`Shift`+클릭·`Ctrl+A`로 여러 장을 선택한 뒤
 상단 휴지통이나 `Delete`를 누르면 선택한 이미지만 뺍니다. 디스크의 원본·결과 파일은 지우지 않습니다.
@@ -175,7 +176,9 @@ EXE가 있는 폴더에 `bin`을 만들 수 있어야 합니다. 설정은 종�
 [deuxdoom/ImageUpscaler](https://github.com/deuxdoom/ImageUpscaler)의 정식 릴리스를 시작 시 확인하고 유휴 상태에서 자동 설치합니다.
 상단 버튼/트레이 메뉴로 직접 확인할 수도 있습니다. GitHub asset `sha256` digest를 우선 확인하고,
 없으면 같은 릴리스의 `SHA256SUMS.txt`에서 `ImageUpscaler.exe`를 읽습니다. 검증값이 없거나 다르면 교체하지 않습니다.
-다운로드 취소, 별도 helper 교체, 새 앱 시작 확인, 이전 EXE 삭제, **완료창 5초 자동 닫기**, 시작 실패 시 복구를 지원합니다.
+업데이트를 취소하면 이미지 처리가 끝난 뒤에도 다운로드가 다시 시작되지 않습니다. 다시 받으려면 **업데이트**를 누르세요.
+새 앱의 시작을 확인한 뒤 이전 EXE를 삭제하고 완료창은 5초 뒤 닫힙니다. 시작에 실패하면 이전 EXE를 복구합니다.
+직접 교체할 때는 [설정을 유지하며 수동 업데이트하기](docs/portable-updates.md#manual-update)를 참고하세요.
 `bin/settings.json`의 `CheckUpdates`/`AutoInstallUpdates`를 `false`로 지정하면 해당 자동 동작을 끕니다.
 초안과 사전 릴리스는 업데이트 대상에서 제외하며, 정식 릴리스의 `ImageUpscaler.exe`만 내려받습니다.
 
@@ -185,11 +188,15 @@ EXE가 있는 폴더에 `bin`을 만들 수 있어야 합니다. 설정은 종�
 
 ## 🔐 다운로드 파일 검증
 
-릴리스 노트에 적힌 SHA-256과 내려받은 EXE의 값을 비교하면 같은 파일인지 확인할 수 있습니다.
+[같은 릴리스](https://github.com/deuxdoom/ImageUpscaler/releases/latest)의 `ImageUpscaler.exe`와 `SHA256SUMS.txt`를 한 폴더에 저장한 뒤, 그 폴더에서 PowerShell을 열고 실행합니다.
 
 ```powershell
-Get-FileHash .\ImageUpscaler.exe -Algorithm SHA256
+$expected = ((Get-Content -LiteralPath .\SHA256SUMS.txt -Raw).Trim() -split '\s+')[0]
+$actual = (Get-FileHash -LiteralPath .\ImageUpscaler.exe -Algorithm SHA256).Hash
+$actual -eq $expected
 ```
+
+`True`가 나오면 두 값이 일치합니다. `False`가 나오면 실행을 멈추고 두 파일을 같은 릴리스에서 다시 받으세요. 직접 빌드한 EXE는 빌드 환경에 따라 해시가 달라질 수 있습니다.
 
 <a id="processing-scope"></a>
 
